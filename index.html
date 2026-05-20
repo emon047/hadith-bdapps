@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNNAHFLOW | Premium Hadith Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="logo-container">
+        <h5 class="logo-text">SUNNAH<span class="text-gold">FLOW</span></h5>
+    </header>
+
+    <div class="container-fluid p-0 overflow-hidden">
+        <div class="row g-0 vh-100">
+            
+            <div class="col-lg-7 d-flex flex-column justify-content-center px-5 py-4 bg-linen position-relative">
+                <div class="content-wrapper">
+                    <h1 class="main-title serif-font">Wisdom for the <br><span class="italic text-gold">Modern Soul.</span></h1>
+                    <p class="lead-text col-md-9 my-4">A digital repository of prophetic narrations, curated with precision and presented in a sanctuary of light.</p>
+                    
+                    <div class="gateway-wrapper mt-5">
+                        <div class="d-flex gap-4 align-items-end flex-wrap flex-md-nowrap">
+                            <a href="javascript:void(0)" onclick="updateRightSide('explore')" class="gate-tile" id="btn-explore">
+                                <div class="gate-content">
+                                    <span class="gate-index">01</span>
+                                    <span class="gate-title">Explore</span>
+                                    <div class="gate-line"></div>
+                                    <p class="gate-desc">Browse verified narrations from Sahih sources.</p>
+                                </div>
+                            </a>
+                            <a href="javascript:void(0)" onclick="updateRightSide('daily')" class="gate-tile active" id="btn-daily">
+                                <div class="gate-content">
+                                    <span class="gate-index">02</span>
+                                    <span class="gate-title text-gold">Daily</span>
+                                    <div class="gate-line bg-gold"></div>
+                                    <p class="gate-desc">Start your morning with a deep spiritual focus.</p>
+                                </div>
+                                <div class="gate-glow"></div>
+                            </a>
+                            <a href="javascript:void(0)" onclick="updateRightSide('archive')" class="gate-tile" id="btn-archive">
+                                <div class="gate-content">
+                                    <span class="gate-index">03</span>
+                                    <span class="gate-title">Archive</span>
+                                    <div class="gate-line"></div>
+                                    <p class="gate-desc">Access your saved collections and history.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center bg-forest position-relative">
+                <div class="pattern-overlay"></div>
+                <div id="dynamic-card" class="featured-hadith-card shadow-lg">
+                    <div class="card-inner" id="card-content">
+                        <small class="text-gold tracking-widest d-block mb-3">CURRENT HIGHLIGHT</small>
+                        <p class="serif-font quote-text" id="daily-text">"The best among you are those who have the best manners and character."</p>
+                        <div class="author-line mt-4" id="daily-ref">Sahih al-Bukhari 6035</div>
+                        <button class="btn-minimal d-block w-100 mt-4" onclick="addToArchive()">ARCHIVE THIS HADITH</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple Archive Logic
+        function addToArchive() {
+            const hadith = document.getElementById('daily-text').innerText;
+            const ref = document.getElementById('daily-ref').innerText;
+            let archive = JSON.parse(localStorage.getItem('sunnahArchive')) || [];
+            
+            if (!archive.some(item => item.text === hadith)) {
+                archive.push({ text: hadith, ref: ref, date: new Date().toLocaleDateString() });
+                localStorage.setItem('sunnahArchive', JSON.stringify(archive));
+                alert('Hadith saved to your archive.');
+            } else {
+                alert('This Hadith is already archived.');
+            }
+        }
+
+        function updateRightSide(type) {
+            const card = document.getElementById('card-content');
+            document.querySelectorAll('.gate-tile').forEach(el => el.classList.remove('active'));
+            document.getElementById('btn-' + type).classList.add('active');
+
+            card.style.opacity = '0';
+            setTimeout(() => {
+                if(type === 'explore') {
+                    card.innerHTML = `
+                        <small class="text-gold tracking-widest d-block mb-3">SYSTEM BRIEFING</small>
+                        <h2 class="serif-font mb-3">Universal Discovery</h2>
+                        <p class="text-muted small mb-4">Access over 40,000 verified narrations filtered by Sahih authenticity.</p>
+                        <a href="explore-page.html" target="_blank" class="btn-minimal d-block text-center text-decoration-none">OPEN REPOSITORY</a>
+                    `;
+                } else if(type === 'archive') {
+                    const archive = JSON.parse(localStorage.getItem('sunnahArchive')) || [];
+                    let tableRows = archive.map((item, index) => `
+                        <tr>
+                            <td class="small py-2">${item.ref}</td>
+                            <td class="text-end"><a href="hadith-view.html?id=${index}" target="_blank" class="text-gold small text-decoration-none fw-bold">OPEN</a></td>
+                        </tr>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <small class="text-gold tracking-widest d-block mb-3">SAVED WISDOM</small>
+                        <h2 class="serif-font mb-3">Your Archive</h2>
+                        <div class="table-responsive" style="max-height: 200px;">
+                            <table class="table table-borderless align-middle">
+                                <thead><tr class="text-muted small border-bottom"><th>REFERENCE</th><th class="text-end">ACTION</th></tr></thead>
+                                <tbody>${tableRows || '<tr><td colspan="2" class="text-center py-3 opacity-50">No items saved yet.</td></tr>'}</tbody>
+                            </table>
+                        </div>
+                        <a href="archive-full.html" target="_blank" class="btn-minimal d-block text-center text-decoration-none mt-3">VIEW ALL SAVED</a>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <small class="text-gold tracking-widest d-block mb-3">CURRENT HIGHLIGHT</small>
+                        <p class="serif-font quote-text" id="daily-text">"The best among you are those who have the best manners and character."</p>
+                        <div class="author-line mt-4" id="daily-ref">Sahih al-Bukhari 6035</div>
+                        <button class="btn-minimal d-block w-100 mt-4" onclick="addToArchive()">ARCHIVE THIS HADITH</button>
+                    `;
+                }
+                card.style.opacity = '1';
+            }, 300);
+        }
+    </script>
+</body>
+</html>

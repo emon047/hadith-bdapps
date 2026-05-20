@@ -1,0 +1,276 @@
+/* SUNNAHFLOW | PREMIUM BRAND IDENTITY 
+    Color Palette: Deep Forest, Champagne Gold, & Textured Linen
+*/
+
+:root {
+    --linen: #F9F7F2;      /* Main Background */
+    --forest: #2C3E31;     /* Brand Primary / Right-side BG */
+    --gold: #D4AF37;       /* Action Highlight / Accents */
+    --text-charcoal: #1F2421;
+    --white: #ffffff;
+    --soft-border: rgba(44, 62, 49, 0.08);
+}
+
+/* --- BASE RESET & GLOBAL STYLES --- */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--linen);
+    color: var(--text-charcoal);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.serif-font { font-family: 'Cormorant Garamond', serif; }
+.italic { font-style: italic; }
+.tracking-widest { letter-spacing: 5px; font-size: 0.7rem; text-transform: uppercase; }
+
+/* --- LOGO SECTION --- */
+.logo-container {
+    position: absolute;
+    top: 45px;
+    left: 50px;
+    z-index: 1000;
+}
+
+.logo-text {
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--forest);
+    margin: 0;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.text-gold { color: var(--gold) !important; }
+
+/* --- HERO CONTENT (LEFT SIDE) --- */
+.main-title {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    font-weight: 600;
+    color: var(--forest);
+}
+
+.lead-text {
+    font-size: 1.15rem;
+    color: #666;
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+/* --- GATEWAY TILES (INTERACTIVE BUTTONS) --- */
+.gateway-wrapper {
+    perspective: 1000px;
+}
+
+.gate-tile {
+    position: relative;
+    width: 170px;
+    height: 210px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--soft-border);
+    border-radius: 4px;
+    padding: 30px 20px;
+    text-decoration: none !important;
+    color: var(--forest);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.gate-index {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    opacity: 0.2;
+}
+
+.gate-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.gate-line {
+    width: 25px;
+    height: 2px;
+    background-color: var(--forest);
+    margin: 15px 0;
+    transition: width 0.4s ease;
+}
+
+.gate-desc {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: #777;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.4s ease;
+}
+
+/* Tile Hover & Active (Daily) States */
+.gate-tile:hover, .gate-tile.active {
+    transform: translateY(-15px);
+    background: var(--white);
+    border-color: var(--gold);
+    box-shadow: 0 25px 50px rgba(44, 62, 49, 0.08);
+}
+
+.gate-tile:hover .gate-desc, .gate-tile.active .gate-desc {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gate-tile:hover .gate-line, .gate-tile.active .gate-line {
+    width: 100%;
+}
+
+.gate-tile.active {
+    background: var(--forest);
+    color: var(--white);
+    height: 245px; /* Featured / Selected state is taller */
+    border: none;
+    box-shadow: 0 30px 60px rgba(44, 62, 49, 0.25);
+}
+
+.gate-tile.active .gate-desc { color: var(--linen); }
+.gate-tile.active .gate-index { color: var(--gold); opacity: 0.7; }
+.gate-tile.active .gate-line { background-color: var(--gold); }
+
+/* The subtle gold glow under the active button */
+.gate-glow {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 20px;
+    background: var(--gold);
+    filter: blur(25px);
+    opacity: 0.3;
+}
+
+/* --- DYNAMIC SHOWCASE (RIGHT SIDE) --- */
+.bg-forest { background-color: var(--forest); }
+
+#card-content {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.featured-hadith-card {
+    width: 80%;
+    max-width: 450px;
+    background: var(--linen);
+    padding: 3.5rem;
+    position: relative;
+    z-index: 5;
+    box-shadow: 20px 20px 0px var(--gold);
+}
+
+.quote-text {
+    font-size: 2rem;
+    line-height: 1.3;
+    color: var(--forest);
+    font-weight: 500;
+}
+
+/* --- TABLE STYLING (For Archive List) --- */
+.table {
+    --bs-table-bg: transparent;
+    color: var(--forest);
+    margin-top: 15px;
+}
+
+.table thead th {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: #999;
+    border-bottom: 1px solid rgba(44, 62, 49, 0.1) !important;
+    text-transform: uppercase;
+}
+
+.table tbody td {
+    border: none;
+    font-size: 0.8rem;
+    padding: 12px 0;
+}
+
+/* Scrollbar for the archive list */
+.table-responsive {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.table-responsive::-webkit-scrollbar { width: 3px; }
+.table-responsive::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* --- BUTTONS & ACTIONS --- */
+.btn-minimal {
+    background: var(--forest);
+    color: var(--linen);
+    padding: 16px 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    border: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+    text-decoration: none;
+}
+
+.btn-minimal:hover {
+    background: var(--gold);
+    color: var(--forest);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.author-line {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border-top: 1px solid #e0dbd0;
+    padding-top: 20px;
+    display: inline-block;
+}
+
+/* --- DECORATIVE ELEMENTS --- */
+.pattern-overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/p6.png');
+    opacity: 0.04;
+    pointer-events: none;
+}
+
+.corner-accent {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 100px;
+    height: 100px;
+    border-right: 1px solid rgba(212, 175, 55, 0.3);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 991px) {
+    .vh-100 { height: auto !important; min-height: 100vh; }
+    .logo-container { left: 30px; top: 30px; }
+    .main-title { font-size: 2.8rem; margin-top: 120px; }
+    .gateway-wrapper { margin-bottom: 60px; }
+    .d-flex.gap-4 { justify-content: center; }
+    .gate-tile { width: 100%; max-width: 320px; height: 160px !important; }
+}

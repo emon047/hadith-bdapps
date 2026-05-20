@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE VIEW | SUNNAHFLOW</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: var(--forest); color: var(--linen); display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .view-container { max-width: 600px; background: rgba(255,255,255,0.05); padding: 60px; border: 1px solid rgba(212, 175, 55, 0.2); position: relative; }
+        .quote-large { font-size: 2.5rem; line-height: 1.2; margin-bottom: 30px; color: var(--linen); }
+    </style>
+</head>
+<body>
+    <div class="view-container text-center">
+        <small class="text-gold tracking-widest d-block mb-4">ARCHIVED NARRATION</small>
+        <h1 id="content" class="serif-font quote-large">Loading...</h1>
+        <div id="reference" class="author-line" style="color: var(--gold); border-color: rgba(212, 175, 55, 0.3);"></div>
+        
+        <div class="mt-5">
+            <a href="javascript:window.close()" class="text-gold small text-decoration-none tracking-widest">CLOSE WINDOW</a>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const archive = JSON.parse(localStorage.getItem('sunnahArchive')) || [];
+        
+        if(archive[id]) {
+            document.getElementById('content').innerText = archive[id].text;
+            document.getElementById('reference').innerText = archive[id].ref;
+        } else {
+            document.getElementById('content').innerText = "Hadith not found.";
+        }
+    </script>
+</body>
+</html>
